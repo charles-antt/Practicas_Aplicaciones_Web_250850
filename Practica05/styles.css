@@ -1,0 +1,353 @@
+:root {
+    --bg-main: #061433;
+    --bg-gradient-center: #0c224f;
+    --card-bg: rgba(15, 34, 74, 0.78);
+    --card-border: rgba(45, 82, 150, 0.45);
+    --input-bg: #11234a;
+    --input-border: #243d70;
+    --cyan-primary: #00c4d6;
+    --cyan-hover: #00d8ec;
+    --text-white: #ffffff;
+    --text-muted: #93a5c6;
+    --text-placeholder: #7386a8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at 50% 35%, var(--bg-gradient-center) 0%, var(--bg-main) 75%);
+    color: var(--text-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    padding: 2rem 1rem;
+}
+
+/* =========================================
+   DECORACIÓN DE FONDO
+   ========================================= */
+.bg-decoration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Si tienes una imagen de fondo del taller para el lado izquierdo, descomenta esto:
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 45%; height: 100%;
+    background: linear-gradient(to right, rgba(6, 20, 51, 0.4), var(--bg-main)), url('tu-fondo-taller.jpg') center/cover no-repeat;
+    opacity: 0.35;
+    z-index: 0;
+}
+*/
+
+/* Patrón de puntos decorativos */
+.dots-top-right, .dots-bottom-left {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    background-image: radial-gradient(rgba(100, 145, 220, 0.22) 2px, transparent 2px);
+    background-size: 16px 16px;
+}
+
+.dots-top-right {
+    top: 10px;
+    right: 10px;
+    mask-image: linear-gradient(225deg, black 20%, transparent 75%);
+    -webkit-mask-image: linear-gradient(225deg, black 20%, transparent 75%);
+}
+
+.dots-bottom-left {
+    bottom: 10px;
+    left: 10px;
+    mask-image: linear-gradient(45deg, black 20%, transparent 75%);
+    -webkit-mask-image: linear-gradient(45deg, black 20%, transparent 75%);
+}
+
+/* Engranaje gigante translúcido */
+.bg-gear {
+    position: absolute;
+    bottom: -40px;
+    right: -30px;
+    width: 380px;
+    height: 380px;
+    color: rgba(35, 68, 130, 0.18);
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+   ========================================= */
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cabecera y Logo */
+.brand-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.logo-container {
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: center;
+}
+
+.brand-logo {
+    max-width: 240px;
+    height: auto;
+    object-fit: contain;
+    /* Espacio reservado mientras colocas tu imagen */
+    min-height: 90px; 
+}
+
+.system-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.system-title .highlight {
+    color: var(--cyan-primary);
+}
+
+/* =========================================
+   TARJETA DE LOGIN
+   ========================================= */
+.login-card {
+    width: 100%;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.user-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(0, 196, 214, 0.1);
+    border: 1px solid rgba(0, 196, 214, 0.5);
+    color: var(--cyan-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-titles h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 0.2rem;
+}
+
+.card-titles p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Formulario */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-white);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    color: var(--text-placeholder);
+    pointer-events: none;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 46px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 0 42px 0 42px;
+    color: var(--text-white);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrapper input::placeholder {
+    color: var(--text-placeholder);
+}
+
+.input-wrapper input:focus {
+    border-color: var(--cyan-primary);
+    box-shadow: 0 0 0 3px rgba(0, 196, 214, 0.15);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--text-placeholder);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: var(--text-white);
+}
+
+/* Fila Recordarme / Recuperar */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.25rem 0 1.5rem;
+    font-size: 0.82rem;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+    color: var(--text-white);
+}
+
+.checkbox-container input {
+    display: none;
+}
+
+.checkmark {
+    width: 17px;
+    height: 17px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.checkbox-container input:checked + .checkmark {
+    background-color: var(--cyan-primary);
+    border-color: var(--cyan-primary);
+}
+
+.checkbox-container input:checked + .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--bg-main);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.forgot-link {
+    color: var(--cyan-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+    opacity: 0.9;
+}
+
+/* Botón Principal */
+.btn-submit {
+    width: 100%;
+    height: 46px;
+    background: linear-gradient(90deg, #00b8c9 0%, #00d2e6 100%);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-white);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    box-shadow: 0 4px 15px rgba(0, 196, 214, 0.3);
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+.btn-submit:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 20px rgba(0, 196, 214, 0.45);
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+.security-footer {
+    margin-top: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.security-footer svg {
+    color: var(--cyan-primary);
+}
