@@ -65,5 +65,6 @@ Gracias a este reto autónomo, se logró alojar un sitio web estático accesible
 |3.  |Mi Primer Página Web.| Codificación de primer página web| 30 | 🟢 Concluida |
 |4.  |Mi Primer Página Web en GitHub Pages.| Hospedaje de la página web| 10 | 🟢 Concluida |
 |5.  |Registros de Usuario en el Sistema de MecaGest | Crecacion del Formulario de Registro de Usuarios |00 | 🟢 Concluida |
+|6. | Línea del Tiempo del Congreso NEXT 2026 | Se realizo una línea del teimpo de todo lo visto durante el congreso, en talleres, conferencias y ponencias | Extra | 🟢 Concluida |
 
 
